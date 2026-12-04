@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { X } from "@phosphor-icons/react";
-import { OfferteForm } from "./offerte-form";
+import { OfferteFormSimple } from "./offerte-form-simple";
 import type { PackageId } from "@/lib/site";
 
 interface OfferteModalProps {
@@ -40,7 +40,7 @@ export function OfferteModal({ isOpen, onClose, defaultPackage }: OfferteModalPr
           <div className="flex items-start justify-between gap-4">
             <div>
               <h2 className="text-2xl font-semibold text-ink md:text-3xl">Offerte anfragen</h2>
-              <p className="mt-2 text-sm text-muted">In 3 einfachen Schritten zu Ihrer Offerte</p>
+              <p className="mt-2 text-sm text-muted">Füllen Sie das Formular aus und wir melden uns schnell.</p>
             </div>
             <button
               onClick={onClose}
@@ -54,7 +54,7 @@ export function OfferteModal({ isOpen, onClose, defaultPackage }: OfferteModalPr
 
         {/* Form Content */}
         <div className="px-5 py-6 md:px-8 md:py-8">
-          <OfferteForm defaultPackage={defaultPackage} onSuccess={onClose} />
+          <OfferteFormSimple defaultPackage={defaultPackage} onSuccess={onClose} />
         </div>
       </div>
     </div>

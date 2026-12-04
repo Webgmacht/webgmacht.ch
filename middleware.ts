@@ -10,15 +10,16 @@ export function middleware(request: NextRequest) {
   response.headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
   response.headers.set("Permissions-Policy", "geolocation=(), microphone=(), camera=()");
   
-  // Content Security Policy - restrictive by default
-  // script-src-elem allows inline scripts (like themeScript in layout.tsx)
-  // script-src-attr blocks inline event handlers for extra security
-  // unsafe-eval has been removed - not needed even in development (React DevTools available in browser)
+  // Content Security Policy
+  // In development mode, React needs unsafe-eval for debugging features (callstack reconstruction, etc.)
+  // In production, unsafe-eval is not needed as React DevTools handle debugging
+  const isDevelopment = process.env.NODE_ENV === "development";
+  const unsafeEval = isDevelopment ? " 'unsafe-eval'" : "";
   const scriptSrcElem = "'self' 'unsafe-inline' cdn.jsdelivr.net";
   
   response.headers.set(
     "Content-Security-Policy",
-    `default-src 'self'; script-src 'self' cdn.jsdelivr.net; script-src-elem ${scriptSrcElem}; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://; frame-ancestors 'none';`
+    `default-src 'self'; script-src 'self'${unsafeEval} cdn.jsdelivr.net; script-src-elem ${scriptSrcElem}; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://; frame-ancestors 'none';`
   );
 
   return response;

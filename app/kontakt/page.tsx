@@ -19,46 +19,47 @@ export default async function KontaktPage({ searchParams }: PageProps<"/kontakt"
   const preselected = packages.find((p) => p.id === paket)?.id;
 
   return (
-    <section className="relative mx-auto grid max-w-7xl grid-cols-1 gap-12 px-5 pt-16 pb-24 md:px-8 md:pt-24 lg:grid-cols-[1fr_1.5fr] lg:gap-16">
+    <section className="relative mx-auto max-w-7xl px-5 pt-16 pb-24 md:px-8 md:pt-24">
       <div
         aria-hidden
         className="pointer-events-none absolute top-1/3 right-0 h-96 w-96 rounded-full bg-brand/25 blur-3xl"
       />
       <JsonLd data={breadcrumbSchema([{ name: "Offerte anfragen", path: "/kontakt" }])} />
-      <Reveal className="relative">
-        <Badge className="justify-start [&>span:first-child]:hidden">Kontakt</Badge>
-        <h1 className="mt-6 text-4xl font-semibold leading-[1.05] tracking-tighter text-ink md:text-6xl">
-          Offerte anfragen
-        </h1>
-        <p className="mt-6 max-w-[45ch] text-lg leading-relaxed text-muted">
-          In 3 einfachen Schritten zu Ihrer Offerte. Wählen Sie Ihr Paket, teilen Sie Ihre Informationen, und wir melden uns schnell bei Ihnen.
-        </p>
-        <ul className="mt-10 space-y-6">
-          <li className="flex gap-4">
-            <Lightning size={24} weight="duotone" className="shrink-0 text-brand-strong" aria-hidden />
-            <div>
-              <p className="font-semibold text-ink">Schnell online</p>
-              <p className="text-sm text-muted">Starter und Professional in 48 Stunden, Premium in 1 Woche.</p>
-            </div>
+      
+      {/* Top Section with Info */}
+      <div className="mb-16 flex flex-col items-center text-center">
+        <Reveal>
+          <Badge className="justify-center">Kontakt</Badge>
+          <h1 className="mt-6 text-4xl font-semibold leading-[1.05] tracking-tighter text-ink md:text-6xl">
+            Offerte anfragen
+          </h1>
+          <p className="mt-6 mx-auto max-w-[55ch] text-lg leading-relaxed text-muted">
+            In 3 einfachen Schritten zu Ihrer Offerte. Wählen Sie Ihr Paket, teilen Sie Ihre Informationen, und wir melden uns schnell bei Ihnen.
+          </p>
+        </Reveal>
+
+        <ul className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8 w-full max-w-3xl">
+          <li className="flex flex-col items-center text-center">
+            <Lightning size={32} weight="duotone" className="text-brand-strong mb-3" aria-hidden />
+            <p className="font-semibold text-ink">Schnell online</p>
+            <p className="text-sm text-muted mt-1">Starter und Professional in 48 Stunden, Premium in 1 Woche.</p>
           </li>
-          <li className="flex gap-4">
-            <Clock size={24} weight="duotone" className="shrink-0 text-brand-strong" aria-hidden />
-            <div>
-              <p className="font-semibold text-ink">Rasche Antwort</p>
-              <p className="text-sm text-muted">In der Regel innert 1 bis 2 Werktagen.</p>
-            </div>
+          <li className="flex flex-col items-center text-center">
+            <Clock size={32} weight="duotone" className="text-brand-strong mb-3" aria-hidden />
+            <p className="font-semibold text-ink">Rasche Antwort</p>
+            <p className="text-sm text-muted mt-1">In der Regel innert 1 bis 2 Werktagen.</p>
           </li>
-          <li className="flex gap-4">
-            <EnvelopeSimple size={24} weight="duotone" className="shrink-0 text-brand-strong" aria-hidden />
-            <div>
-              <p className="font-semibold text-ink">Lieber per E-Mail?</p>
-              <a href={`mailto:${site.email}`} className="text-sm text-brand-strong hover:underline">
-                {site.email}
-              </a>
-            </div>
+          <li className="flex flex-col items-center text-center">
+            <EnvelopeSimple size={32} weight="duotone" className="text-brand-strong mb-3" aria-hidden />
+            <p className="font-semibold text-ink">Lieber per E-Mail?</p>
+            <a href={`mailto:${site.email}`} className="text-sm text-brand-strong hover:underline mt-1">
+              {site.email}
+            </a>
           </li>
         </ul>
-      </Reveal>
+      </div>
+
+      {/* Form/Packages Section */}
       <Reveal delay={0.1} className="relative">
         <OfferteModalTrigger defaultPackage={preselected} />
       </Reveal>

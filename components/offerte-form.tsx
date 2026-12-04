@@ -174,13 +174,13 @@ export function OfferteForm({ defaultPackage, onSuccess }: { defaultPackage?: st
 
       {/* Step 1: Package Selection */}
       {step === 1 && (
-        <div className="space-y-6 animate-in fade-in duration-300">
-          <div>
+        <div className="space-y-6 animate-in fade-in duration-300 w-full">
+          <div className="text-center">
             <h2 className="text-2xl font-semibold text-ink mb-2">Welches Paket passt zu Ihnen?</h2>
             <p className="text-muted">Wählen Sie das Paket, das Ihren Anforderungen entspricht.</p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 gap-4">
             {packages.map((pkg) => (
               <button
                 key={pkg.id}
