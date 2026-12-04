@@ -101,12 +101,14 @@ export function OfferteFormSimple({ defaultPackage, onSuccess }: { defaultPackag
 
   if (status.kind === "sent") {
     return (
-      <div className="rounded-3xl bg-gradient-to-br from-brand/10 via-transparent to-brand-soft/10 p-8 md:p-12 text-center">
-        <div className="mb-6 flex justify-center">
+      <div className="rounded-3xl bg-gradient-to-br from-brand/10 via-transparent to-brand-soft/10 p-8 md:p-12 text-center animate-pop">
+        <div className="mb-6 flex justify-center animate-slide-up">
           <CheckCircle size={56} weight="duotone" className="text-brand-strong" />
         </div>
-        <h2 className="text-2xl md:text-3xl font-semibold tracking-tight text-ink">Vielen Dank!</h2>
-        <p className="mt-3 max-w-[50ch] mx-auto text-muted">
+        <h2 className="text-2xl md:text-3xl font-semibold tracking-tight text-ink animate-slide-up" style={{ animationDelay: "100ms" }}>
+          Vielen Dank!
+        </h2>
+        <p className="mt-3 max-w-[50ch] mx-auto text-muted animate-slide-up" style={{ animationDelay: "200ms" }}>
           Wir haben Ihre Anfrage für das <strong>{selectedPackage?.name}-Paket</strong> erhalten und melden uns innert 1-2 Werktagen.
         </p>
       </div>
@@ -116,15 +118,16 @@ export function OfferteFormSimple({ defaultPackage, onSuccess }: { defaultPackag
   return (
     <form onSubmit={onSubmit} className="space-y-6">
       {/* Package Selection */}
-      <div>
+      <div className="animate-slide-up" style={{ animationDelay: "50ms" }}>
         <label className="text-sm font-medium text-ink block mb-3">Paket wählen *</label>
         <div className="grid grid-cols-1 gap-3">
-          {packages.map((pkg) => (
+          {packages.map((pkg, idx) => (
             <button
               key={pkg.id}
               type="button"
               onClick={() => updateField("paket", pkg.id)}
-              className={`text-left p-4 rounded-xl border-2 transition-all ${
+              style={{ animationDelay: `${100 + idx * 50}ms` }}
+              className={`text-left p-4 rounded-xl border-2 transition-all animate-slide-up ${
                 formData.paket === pkg.id
                   ? "border-brand bg-brand/10"
                   : "border-line hover:border-brand/50"

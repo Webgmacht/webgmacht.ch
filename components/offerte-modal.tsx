@@ -27,12 +27,12 @@ export function OfferteModal({ isOpen, onClose, defaultPackage }: OfferteModalPr
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end bg-black/50 backdrop-blur-sm md:items-center md:justify-center"
+      className="fixed inset-0 z-50 flex items-end bg-black/50 md:items-center md:justify-center animate-modal-backdrop-in"
       onClick={onClose}
       role="presentation"
     >
       <div
-        className="relative w-full max-h-[90vh] overflow-y-auto rounded-t-2xl bg-surface md:rounded-2xl md:max-w-2xl"
+        className="relative w-full max-h-[90vh] overflow-y-auto rounded-t-2xl bg-surface md:rounded-2xl md:max-w-2xl animate-modal-slide-in-mobile md:animate-modal-bounce"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
@@ -44,7 +44,7 @@ export function OfferteModal({ isOpen, onClose, defaultPackage }: OfferteModalPr
             </div>
             <button
               onClick={onClose}
-              className="flex-shrink-0 p-2 text-muted hover:text-ink transition rounded-lg hover:bg-tint"
+              className="flex-shrink-0 p-2 text-muted hover:text-ink hover:bg-tint transition rounded-lg active:scale-95"
               aria-label="Modal schließen"
             >
               <X size={24} weight="bold" />

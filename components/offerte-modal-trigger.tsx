@@ -22,11 +22,12 @@ export function OfferteModalTrigger({ defaultPackage }: OfferteModalTriggerProps
     <>
       {/* Package Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {packages.map((pkg) => (
+        {packages.map((pkg, idx) => (
           <button
             key={pkg.id}
             onClick={() => handlePackageClick(pkg.id)}
-            className="group w-full text-left rounded-2xl border border-line bg-tint p-6 md:p-8 transition hover:border-brand hover:bg-surface hover:shadow-lg active:scale-95"
+            style={{ animationDelay: `${idx * 50}ms` }}
+            className="group w-full text-left rounded-2xl border border-line bg-tint p-6 md:p-8 transition hover:border-brand hover:bg-surface hover:shadow-lg active:scale-95 animate-slide-up"
           >
             {/* Header */}
             <div className="flex items-start justify-between gap-4 mb-6">
