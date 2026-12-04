@@ -5,13 +5,7 @@ import type { NextConfig } from "next";
 // NO_PROXY should be set directly in .env.local for development
 
 const nextConfig: NextConfig = {
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-      },
-    },
-  },
+  // Using default Tailwind CSS loader (no Turbopack to avoid build issues on Netlify)
   
   // Security headers for all responses
   headers: async () => [
