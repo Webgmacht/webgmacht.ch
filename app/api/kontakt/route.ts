@@ -55,11 +55,12 @@ export async function POST(request: Request) {
       .from("contact_requests")
       .insert({ name, email, company: company || null, package: pkg, message });
 
-    const timeoutPromise = new Promise((_, reject) =>
+    const timeoutPromise = new Promise<never>((_, reject) =>
       setTimeout(() => reject(new Error("Database request timeout")), 5000),
     );
 
-    const { error } = await Promise.race([insertPromise, timeoutPromise]);
+    const result = (await Promise.race([insertPromise, timeoutPromise])) as { error: { message: string } | null };
+    const { error } = result;
 
     if (error) {
       console.error("Kontaktformular: Speichern fehlgeschlagen", error);

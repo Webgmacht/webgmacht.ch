@@ -48,3 +48,9 @@ BreadcrumbList), generiertes Open-Graph-Bild, `sitemap.xml`, `robots.txt`, `mani
 
 - Platzhalterbilder in `public/images/` durch eigene Bilder ersetzen
 - Impressum und Datenschutz mit echten Firmenangaben ergänzen
+
+## Firmennetz / Proxy
+
+`npm run dev` setzt `NODE_USE_ENV_PROXY=1` und `NODE_OPTIONS=--use-system-ca`. Damit nutzt Node.js (ab v24) den
+Proxy aus `HTTPS_PROXY` und die Zertifikate aus dem macOS-Schlüsselbund. Ohne diese Einstellungen schlägt die
+Verbindung zu Supabase hinter einem Firmen-Proxy mit `fetch failed` fehl. Ausserhalb eines Proxys hat das keine Wirkung.

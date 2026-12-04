@@ -9,7 +9,7 @@ if (process.env.NODE_ENV === "development" && !process.env.NO_PROXY?.includes("s
 
   if (fs.existsSync(envPath)) {
     const envContent = fs.readFileSync(envPath, "utf-8");
-    envContent.split("\n").forEach((line) => {
+    envContent.split("\n").forEach((line: string) => {
       if (line.startsWith("NO_PROXY=")) {
         const value = line.slice(9);
         process.env.NO_PROXY = value;
