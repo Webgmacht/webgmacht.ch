@@ -24,7 +24,7 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 px-3 pt-3 md:pt-4">
-      <div className="glass-nav mx-auto flex h-14 max-w-6xl items-center justify-between rounded-full pr-2 pl-5 md:h-16 md:pl-6">
+      <div className="glass-nav mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 rounded-full pr-2 pl-4 sm:pl-5 md:h-16 md:pl-6">
         <Brand priority />
         <nav aria-label="Hauptnavigation" className="hidden items-center gap-0.5 md:flex">
           {links.map((item) => {
@@ -43,7 +43,7 @@ export function SiteHeader() {
             );
           })}
         </nav>
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <ThemeToggle />
           <ButtonLink href={contactCta.href} variant="brand" className="hidden px-5 py-2.5 md:inline-flex">
             {contactCta.label}
