@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Cormorant_Garamond, Geist, Geist_Mono } from "next/font/google";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { SiteBackground } from "@/components/site-background";
 import { JsonLd } from "@/components/json-ld";
 import { THEME_KEY } from "@/lib/theme";
 import { organizationSchema, websiteSchema } from "@/lib/seo";
@@ -10,8 +11,14 @@ import "./globals.css";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
+const displaySerif = Cormorant_Garamond({
+  variable: "--font-display-serif",
+  subsets: ["latin"],
+  weight: ["500"],
+  style: ["italic"],
+});
 
-const defaultTitle = `${site.name} | ${site.slogan} Websites zum Fixpreis in der Schweiz`;
+const defaultTitle = `Webdesign Zürich zum Fixpreis ab CHF 990 | ${site.name}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -19,12 +26,16 @@ export const metadata: Metadata = {
   description: site.description,
   applicationName: site.name,
   keywords,
-  authors: [{ name: site.name, url: site.url }],
-  creator: site.name,
-  publisher: site.name,
+  authors: [{ name: site.company, url: site.url }],
+  creator: site.company,
+  publisher: site.company,
   category: "Webdesign",
   formatDetection: { telephone: false, address: false, email: false },
-  alternates: { canonical: "/", languages: { "de-CH": "/" } },
+  alternates: { canonical: "/", languages: { "de-CH": "/", "x-default": "/" } },
+  other: {
+    "geo.region": "CH-ZH",
+    "geo.placename": site.address.city,
+  },
   openGraph: {
     type: "website",
     locale: "de_CH",
@@ -42,7 +53,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#05070d",
+  themeColor: "#03050c",
 };
 
 // Runs before first paint so a saved light theme never flashes dark.
@@ -54,13 +65,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="de-CH"
       data-theme="dark"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${displaySerif.variable} antialiased`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="flex min-h-[100dvh] flex-col font-sans">
         <JsonLd data={[organizationSchema, websiteSchema]} />
+        <SiteBackground />
         <a
           href="#inhalt"
           className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-brand focus:px-4 focus:py-2 focus:text-brand-ink"

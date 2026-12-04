@@ -101,7 +101,7 @@ export function OfferteFormSimple({ defaultPackage, onSuccess }: { defaultPackag
 
   if (status.kind === "sent") {
     return (
-      <div className="rounded-3xl bg-gradient-to-br from-brand/10 via-transparent to-brand-soft/10 p-8 md:p-12 text-center animate-pop">
+      <div className="rounded-3xl border border-brand/30 bg-brand-soft p-8 text-center md:p-12 animate-pop">
         <div className="mb-6 flex justify-center animate-slide-up">
           <CheckCircle size={56} weight="duotone" className="text-brand-strong" />
         </div>
@@ -127,21 +127,22 @@ export function OfferteFormSimple({ defaultPackage, onSuccess }: { defaultPackag
               type="button"
               onClick={() => updateField("paket", pkg.id)}
               style={{ animationDelay: `${100 + idx * 50}ms` }}
-              className={`text-left p-4 rounded-xl border-2 transition-all animate-slide-up ${
+              aria-pressed={formData.paket === pkg.id}
+              className={`animate-slide-up rounded-xl border p-4 text-left transition ${
                 formData.paket === pkg.id
-                  ? "border-brand bg-brand/10"
-                  : "border-line hover:border-brand/50"
+                  ? "border-brand bg-brand-soft shadow-[0_0_0_3px_rgb(47_107_255/0.15)]"
+                  : "border-line bg-tint hover:border-brand-strong/50"
               }`}
             >
               <div className="flex justify-between items-baseline">
                 <h3 className="font-semibold text-ink">{pkg.name}</h3>
                 <p className="text-brand-strong font-bold">CHF {pkg.price}</p>
               </div>
-              <p className="text-xs text-muted mt-1">{pkg.delivery} · Bis zu {pkg.pages} Seiten</p>
+              <p className="text-xs text-muted mt-1">{pkg.delivery}, bis zu {pkg.pages} Seiten</p>
             </button>
           ))}
         </div>
-        {errors.paket && <p className="text-sm text-red-300 mt-2">{errors.paket}</p>}
+        {errors.paket && <p className="text-sm text-red-300 light:text-red-700 mt-2">{errors.paket}</p>}
       </div>
 
       {/* Contact Info */}
@@ -156,13 +157,13 @@ export function OfferteFormSimple({ defaultPackage, onSuccess }: { defaultPackag
             value={formData.name}
             onChange={(e) => updateField("name", e.target.value)}
             placeholder="Ihr Name"
-            className={`w-full rounded-lg border px-3 py-2 text-sm transition ${
+            className={`w-full rounded-xl border px-4 py-3 text-sm text-ink placeholder:text-muted transition ${
               errors.name
                 ? "border-red-400 bg-red-500/5"
-                : "border-line bg-tint focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25"
+                : "border-line-strong bg-tint focus:border-brand focus:outline-none focus:ring-4 focus:ring-brand/20"
             }`}
           />
-          {errors.name && <p className="text-xs text-red-300 mt-1">{errors.name}</p>}
+          {errors.name && <p className="text-xs text-red-300 light:text-red-700 mt-1">{errors.name}</p>}
         </div>
 
         <div>
@@ -175,13 +176,13 @@ export function OfferteFormSimple({ defaultPackage, onSuccess }: { defaultPackag
             value={formData.email}
             onChange={(e) => updateField("email", e.target.value)}
             placeholder="ihre@email.com"
-            className={`w-full rounded-lg border px-3 py-2 text-sm transition ${
+            className={`w-full rounded-xl border px-4 py-3 text-sm text-ink placeholder:text-muted transition ${
               errors.email
                 ? "border-red-400 bg-red-500/5"
-                : "border-line bg-tint focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25"
+                : "border-line-strong bg-tint focus:border-brand focus:outline-none focus:ring-4 focus:ring-brand/20"
             }`}
           />
-          {errors.email && <p className="text-xs text-red-300 mt-1">{errors.email}</p>}
+          {errors.email && <p className="text-xs text-red-300 light:text-red-700 mt-1">{errors.email}</p>}
         </div>
       </div>
 
@@ -196,18 +197,18 @@ export function OfferteFormSimple({ defaultPackage, onSuccess }: { defaultPackag
           onChange={(e) => updateField("nachricht", e.target.value)}
           placeholder="Was möchten Sie mit der Website erreichen?"
           rows={3}
-          className={`w-full rounded-lg border px-3 py-2 text-sm resize-y transition ${
+          className={`w-full rounded-xl border px-4 py-3 text-sm text-ink placeholder:text-muted resize-y transition ${
             errors.nachricht
               ? "border-red-400 bg-red-500/5"
-              : "border-line bg-tint focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25"
+              : "border-line-strong bg-tint focus:border-brand focus:outline-none focus:ring-4 focus:ring-brand/20"
           }`}
         />
-        {errors.nachricht && <p className="text-xs text-red-300 mt-1">{errors.nachricht}</p>}
+        {errors.nachricht && <p className="text-xs text-red-300 light:text-red-700 mt-1">{errors.nachricht}</p>}
       </div>
 
       {/* Error */}
       {status.kind === "error" && (
-        <div className="flex gap-2 rounded-lg border border-red-400/30 bg-red-500/10 p-3 text-xs text-red-200">
+        <div className="flex gap-2 rounded-lg border border-red-400/30 bg-red-500/10 p-3 text-xs text-red-200 light:text-red-800">
           <WarningCircle size={16} weight="bold" className="shrink-0 mt-0.5" />
           <div>
             {status.message}
@@ -224,7 +225,7 @@ export function OfferteFormSimple({ defaultPackage, onSuccess }: { defaultPackag
       <button
         type="submit"
         disabled={status.kind === "sending"}
-        className={buttonClass("primary", "w-full flex items-center justify-center gap-2 py-3 disabled:opacity-60")}
+        className={buttonClass("brand", "w-full py-3.5 disabled:opacity-60")}
       >
         {status.kind === "sending" ? "Wird gesendet..." : "Anfrage absenden"}
         <PaperPlaneTilt size={16} weight="bold" />

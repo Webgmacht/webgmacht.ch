@@ -3,11 +3,13 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { List, X } from "@phosphor-icons/react";
+import { ArrowRight, List, X } from "@phosphor-icons/react";
 import { Brand } from "./brand";
 import { ThemeToggle } from "./theme-toggle";
 import { ButtonLink } from "./button";
 import { contactCta, nav } from "@/lib/site";
+
+const links = [{ href: "/", label: "Home" }, ...nav];
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -21,19 +23,19 @@ export function SiteHeader() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-bg/70 backdrop-blur-xl">
-      <div className="mx-auto grid h-16 max-w-7xl grid-cols-[1fr_auto] items-center px-5 md:h-[72px] md:grid-cols-[1fr_auto_1fr] md:px-8">
+    <header className="sticky top-0 z-40 px-3 pt-3 md:pt-4">
+      <div className="glass-nav mx-auto flex h-14 max-w-6xl items-center justify-between rounded-full pr-2 pl-5 md:h-16 md:pl-6">
         <Brand priority />
-        <nav aria-label="Hauptnavigation" className="hidden items-center gap-1 md:flex">
-          {[{ href: "/", label: "Home" }, ...nav].map((item) => {
+        <nav aria-label="Hauptnavigation" className="hidden items-center gap-0.5 md:flex">
+          {links.map((item) => {
             const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
             return (
               <Link
                 key={item.href}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={`rounded-full px-4 py-2 text-sm transition-colors ${
-                  active ? "text-ink" : "text-muted hover:text-ink"
+                className={`relative rounded-full px-4 py-2 text-sm transition-colors ${
+                  active ? "bg-tint-strong text-ink" : "text-muted hover:text-ink"
                 }`}
               >
                 {item.label}
@@ -41,41 +43,40 @@ export function SiteHeader() {
             );
           })}
         </nav>
-        <div className="hidden items-center justify-end gap-2 md:flex">
+        <div className="flex items-center gap-2">
           <ThemeToggle />
-          <ButtonLink href={contactCta.href} className="px-5 py-2.5">
+          <ButtonLink href={contactCta.href} variant="brand" className="hidden px-5 py-2.5 md:inline-flex">
             {contactCta.label}
           </ButtonLink>
-        </div>
-        <div className="flex items-center gap-2 md:hidden">
-          <ThemeToggle />
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "Menü schliessen" : "Menü öffnen"}
-            className="grid size-10 place-items-center rounded-full border border-line-strong bg-tint text-ink"
+            className="grid size-10 place-items-center rounded-full border border-line-strong bg-tint text-ink md:hidden"
           >
             {open ? <X size={20} weight="bold" /> : <List size={20} weight="bold" />}
           </button>
         </div>
       </div>
       {open && (
-        <div id="mobile-menu" className="fixed inset-x-0 top-16 bottom-0 bg-bg px-5 pt-6 md:hidden">
+        <div id="mobile-menu" className="glass animate-fade-in fixed inset-x-3 top-20 bottom-3 rounded-3xl p-6 md:hidden">
           <nav aria-label="Mobile Navigation" className="flex flex-col">
-            {[{ href: "/", label: "Home" }, ...nav].map((item) => (
+            {links.map((item, i) => (
               <Link
                 key={item.href}
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className="border-b border-line py-4 text-2xl font-semibold tracking-tight text-ink"
+                style={{ animationDelay: `${i * 50}ms` }}
+                className="animate-slide-up flex items-center justify-between border-b border-line py-4 text-2xl font-semibold tracking-tight text-ink"
               >
                 {item.label}
+                <ArrowRight size={18} className="text-muted" aria-hidden />
               </Link>
             ))}
           </nav>
-          <ButtonLink href={contactCta.href} onClick={() => setOpen(false)} className="mt-8 w-full py-4 text-base">
+          <ButtonLink href={contactCta.href} variant="brand" onClick={() => setOpen(false)} className="mt-8 w-full py-4 text-base">
             {contactCta.label}
           </ButtonLink>
         </div>

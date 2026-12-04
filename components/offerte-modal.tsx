@@ -13,47 +13,52 @@ interface OfferteModalProps {
 
 export function OfferteModal({ isOpen, onClose, defaultPackage }: OfferteModalProps) {
   useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "unset";
-    }
+    if (!isOpen) return;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", onKey);
     return () => {
-      document.body.style.overflow = "unset";
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
     };
-  }, [isOpen]);
+  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end bg-black/50 md:items-center md:justify-center animate-modal-backdrop-in"
+      className="animate-fade-in fixed inset-0 z-50 flex items-end bg-[#020410]/60 backdrop-blur-md md:items-center md:justify-center md:p-6"
       onClick={onClose}
       role="presentation"
     >
       <div
-        className="relative w-full max-h-[90vh] overflow-y-auto rounded-t-2xl bg-surface md:rounded-2xl md:max-w-2xl animate-modal-slide-in-mobile md:animate-modal-bounce"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="offerte-title"
+        className="animate-modal-in relative max-h-[92vh] w-full overflow-y-auto rounded-t-3xl border border-line-strong bg-surface shadow-[0_40px_120px_-30px_rgb(20_70_255/0.5)] md:max-w-2xl md:rounded-3xl"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Header */}
-        <div className="sticky top-0 z-10 border-b border-line bg-surface px-5 py-6 md:px-8">
-          <div className="flex items-start justify-between gap-4">
-            <div>
-              <h2 className="text-2xl font-semibold text-ink md:text-3xl">Offerte anfragen</h2>
-              <p className="mt-2 text-sm text-muted">Füllen Sie das Formular aus und wir melden uns schnell.</p>
-            </div>
-            <button
-              onClick={onClose}
-              className="flex-shrink-0 p-2 text-muted hover:text-ink hover:bg-tint transition rounded-lg active:scale-95"
-              aria-label="Modal schließen"
-            >
-              <X size={24} weight="bold" />
-            </button>
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-[radial-gradient(60%_100%_at_50%_0%,rgb(47_107_255/0.3),transparent_70%)]"
+        />
+        <div className="relative flex items-start justify-between gap-4 px-6 pt-7 md:px-8">
+          <div>
+            <h2 id="offerte-title" className="pb-1 text-2xl leading-[1.1] font-semibold tracking-tighter text-ink md:text-3xl">
+              Offerte anfragen
+            </h2>
+            <p className="mt-2 text-sm text-muted">Füllen Sie das Formular aus, wir melden uns innert 1 bis 2 Werktagen.</p>
           </div>
+          <button
+            type="button"
+            onClick={onClose}
+            className="grid size-10 shrink-0 place-items-center rounded-full border border-line-strong bg-tint text-muted transition hover:text-ink active:scale-95"
+            aria-label="Fenster schliessen"
+          >
+            <X size={18} weight="bold" />
+          </button>
         </div>
-
-        {/* Form Content */}
-        <div className="px-5 py-6 md:px-8 md:py-8">
+        <div className="relative px-6 py-7 md:px-8 md:pb-8">
           <OfferteFormSimple defaultPackage={defaultPackage} onSuccess={onClose} />
         </div>
       </div>

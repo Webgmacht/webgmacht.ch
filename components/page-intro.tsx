@@ -1,19 +1,42 @@
 import type { ReactNode } from "react";
-import { Badge } from "./badge";
 import { Reveal } from "./reveal";
+import { RibbonCanvas } from "./ribbon-canvas";
 
-export function PageIntro({ badge, title, children }: { badge: string; title: string; children?: ReactNode }) {
+export function PageIntro({
+  badge,
+  title,
+  accent,
+  children,
+}: {
+  badge: string;
+  title: string;
+  accent?: string;
+  children?: ReactNode;
+}) {
   return (
-    <section className="relative overflow-hidden px-5 pt-16 pb-14 text-center md:px-8 md:pt-24 md:pb-20">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute top-0 left-1/2 h-72 w-[48rem] max-w-full -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand/25 blur-3xl"
-      />
-      <Reveal className="relative mx-auto max-w-3xl">
-        <Badge>{badge}</Badge>
-        <h1 className="mt-7 text-4xl font-semibold leading-[1.05] tracking-tighter text-ink md:text-6xl">{title}</h1>
-        {children && <div className="mx-auto mt-6 max-w-[58ch] text-lg leading-relaxed text-muted">{children}</div>}
-      </Reveal>
+    <section className="relative isolate -mt-[76px] overflow-hidden border-b border-line md:-mt-20">
+      <div className="absolute inset-x-0 top-[55%] bottom-0 -z-10 opacity-80">
+        <RibbonCanvas offset={0.02} intensity={0.9} />
+      </div>
+      <div aria-hidden className="pointer-events-none absolute inset-y-0 left-0 -z-10 w-2/3 bg-linear-to-r from-bg/80 to-transparent" />
+      <div className="mx-auto max-w-7xl px-5 pt-44 pb-40 md:px-8 md:pt-52 md:pb-56">
+        <Reveal>
+          <p className="flex items-center gap-3 text-sm text-muted">
+            <span className="h-px w-10 bg-brand-strong" aria-hidden />
+            {badge}
+          </p>
+          <h1 className="mt-6 max-w-5xl pb-2 text-5xl leading-[0.98] font-semibold tracking-[-0.05em] text-ink md:text-8xl">
+            {title}
+            {accent && (
+              <>
+                {" "}
+                {accent}
+              </>
+            )}
+          </h1>
+          {children && <div className="mt-8 max-w-xl text-lg leading-relaxed text-muted">{children}</div>}
+        </Reveal>
+      </div>
     </section>
   );
 }

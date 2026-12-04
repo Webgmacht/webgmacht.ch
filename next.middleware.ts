@@ -19,7 +19,7 @@ export function middleware(request: NextRequest) {
   
   response.headers.set(
     "Content-Security-Policy",
-    `default-src 'self'; script-src 'self'${unsafeEval} cdn.jsdelivr.net; script-src-elem ${scriptSrcElem}; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://; frame-ancestors 'none';`
+    `default-src 'self'; script-src 'self'${unsafeEval} cdn.jsdelivr.net; script-src-elem ${scriptSrcElem}; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https:; frame-ancestors 'none';`
   );
 
   return response;

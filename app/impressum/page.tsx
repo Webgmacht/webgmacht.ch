@@ -4,20 +4,19 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = { title: "Impressum", robots: { index: false, follow: true }, alternates: { canonical: "/impressum" } };
 
-// TODO: Firmenangaben vor dem Livegang vervollständigen.
 export default function ImpressumPage() {
   return (
     <Legal title="Impressum">
       <section>
         <h2>Verantwortlich für den Inhalt</h2>
         <p>
-          {site.name}
+          {site.company}
           <br />
-          [Vorname Nachname / Firmenname]
+          {site.address.street}
           <br />
-          [Strasse Nr.]
+          {site.address.postalCode} {site.address.city}
           <br />
-          [PLZ Ort], Schweiz
+          Schweiz
         </p>
       </section>
       <section>
@@ -38,7 +37,7 @@ export default function ImpressumPage() {
         <h2>Urheberrechte</h2>
         <p>
           Die Urheber- und alle anderen Rechte an Inhalten, Bildern und Dateien auf dieser Website gehören
-          ausschliesslich {site.name} oder den speziell genannten Rechteinhabern.
+          ausschliesslich {site.company} oder den speziell genannten Rechteinhabern.
         </p>
       </section>
     </Legal>

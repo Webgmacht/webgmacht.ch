@@ -17,7 +17,7 @@ export default function DatenschutzPage() {
       <section>
         <h2>Verantwortliche Stelle</h2>
         <p>
-          {site.name}, [Adresse], <a href={`mailto:${site.email}`}>{site.email}</a>
+          {site.company}, {site.address.street}, {site.address.postalCode} {site.address.city}, <a href={`mailto:${site.email}`}>{site.email}</a>
         </p>
       </section>
       <section>

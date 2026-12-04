@@ -4,11 +4,22 @@ export const site = {
   domain: "webgmacht.ch",
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://webgmacht.ch").replace(/\/$/, ""),
   email: "info@webgmacht.ch",
+  company: "Webgmacht",
+  address: {
+    street: "Forchstrasse 59",
+    postalCode: "8032",
+    city: "Zürich",
+    region: "ZH",
+    country: "CH",
+  },
   description:
     "Websites made easy. Professionelle Websites für KMU und Selbstständige in der Schweiz. Zum Fixpreis ab CHF 990, online in 48 Stunden.",
 };
 
 export const keywords = [
+  "Webdesign Zürich",
+  "Website erstellen lassen Zürich",
+  "Webagentur Zürich",
   "Website erstellen lassen",
   "Webdesign Schweiz",
   "Website KMU",
