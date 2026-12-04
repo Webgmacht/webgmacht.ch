@@ -11,6 +11,8 @@
   "dependencies": {
     "@phosphor-icons/react": "^2.1.10",
     "@supabase/supabase-js": "^2.120.0",
+    "@upstash/ratelimit": "^2.2.4",
+    "@upstash/redis": "^1.41.1",
     "http-proxy-agent": "^9.1.0",
     "https-proxy-agent": "^9.1.0",
     "motion": "^14.14.0",

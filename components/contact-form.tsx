@@ -11,6 +11,9 @@ type Errors = Partial<Record<"name" | "email" | "nachricht", string>>;
 const field =
   "w-full rounded-xl border border-line bg-tint px-4 py-3 text-base text-ink placeholder:text-muted transition focus:border-brand focus:outline-none focus:ring-4 focus:ring-brand/25 aria-[invalid=true]:border-red-400 [&>option]:bg-surface";
 
+// RFC 5322 simplified email regex - excludes HTML/Script special characters
+const EMAIL_REGEX = /^[a-zA-Z0-9._+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
 export function ContactForm({ defaultPackage }: { defaultPackage?: string }) {
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const [errors, setErrors] = useState<Errors>({});
@@ -21,7 +24,7 @@ export function ContactForm({ defaultPackage }: { defaultPackage?: string }) {
 
     const next: Errors = {};
     if (!data.name?.trim()) next.name = "Bitte geben Sie Ihren Namen an.";
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email ?? "")) next.email = "Bitte geben Sie eine gültige E-Mail-Adresse an.";
+    if (!EMAIL_REGEX.test(data.email ?? "")) next.email = "Bitte geben Sie eine gültige E-Mail-Adresse an.";
     if ((data.nachricht ?? "").trim().length < 10) next.nachricht = "Bitte beschreiben Sie Ihr Vorhaben in ein paar Worten.";
     setErrors(next);
     if (Object.keys(next).length) return;
@@ -33,10 +36,22 @@ export function ContactForm({ defaultPackage }: { defaultPackage?: string }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
       });
+      
       if (res.ok) {
         setStatus({ kind: "sent" });
         return;
       }
+
+      // Handle rate limiting
+      if (res.status === 429) {
+        const retryAfter = res.headers.get("Retry-After");
+        setStatus({
+          kind: "error",
+          message: `Zu viele Anfragen. Bitte versuchen Sie es in ${retryAfter || "ein paar Minuten"} erneut.`,
+        });
+        return;
+      }
+
       const json = await res.json().catch(() => ({}));
       const paket = packages.find((p) => p.id === data.paket)?.name;
       const mailto = `mailto:${site.email}?subject=${encodeURIComponent(

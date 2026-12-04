@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { JsonLd } from "@/components/json-ld";
 import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
 import { EnvelopeSimple, Clock, Lightning } from "@phosphor-icons/react/dist/ssr";
-import { ContactForm } from "@/components/contact-form";
+import { OfferteModalTrigger } from "@/components/offerte-modal-trigger";
 import { Reveal } from "@/components/reveal";
 import { Badge } from "@/components/badge";
 import { packages, site } from "@/lib/site";
@@ -31,7 +31,7 @@ export default async function KontaktPage({ searchParams }: PageProps<"/kontakt"
           Offerte anfragen
         </h1>
         <p className="mt-6 max-w-[45ch] text-lg leading-relaxed text-muted">
-          Erzählen Sie uns kurz von Ihrem Vorhaben. Wir melden uns mit einer unverbindlichen Offerte.
+          In 3 einfachen Schritten zu Ihrer Offerte. Wählen Sie Ihr Paket, teilen Sie Ihre Informationen, und wir melden uns schnell bei Ihnen.
         </p>
         <ul className="mt-10 space-y-6">
           <li className="flex gap-4">
@@ -60,7 +60,7 @@ export default async function KontaktPage({ searchParams }: PageProps<"/kontakt"
         </ul>
       </Reveal>
       <Reveal delay={0.1} className="relative">
-        <ContactForm defaultPackage={preselected} />
+        <OfferteModalTrigger defaultPackage={preselected} />
       </Reveal>
     </section>
   );
