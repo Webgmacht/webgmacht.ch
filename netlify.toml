@@ -26,12 +26,3 @@
     X-XSS-Protection = "1; mode=block"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "geolocation=(), microphone=(), camera=()"
-
-[context.production.environment]
-  NODE_ENV = "production"
-
-[context.preview.environment]
-  NODE_ENV = "preview"
-
-[context.deploy-preview.environment]
-  NODE_ENV = "preview"
